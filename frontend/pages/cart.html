@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KraftyPal</title>
+    <link rel="stylesheet" href="../stylesheet.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <section id="header">
+      <a href="../index.html">
+        <img
+          src="../assets/logo2-removebg.png"
+          class="logo"
+          alt="logo"
+          width="90px"
+        />
+      </a>
+      <div class="nb">
+        <ul id="navbar">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="course.html">Course</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li id="lg-bag">
+            <a class="active" href="cart.html"
+              ><i class="fa-solid fa-cart-shopping"></i
+            ></a>
+          </li>
+          <li id="user">
+            <a href="user.html"><i class="fa-solid fa-user"></i></a>
+          </li>
+          <a href="#" id="close"><i class="fa-solid fa-circle-xmark"></i></a>
+        </ul>
+      </div>
+      <div id="mobile">
+        <a href="cart.html" class="cart"
+          ><i class="fa-solid fa-cart-shopping"></i
+        ></a>
+        <a href="user.html"><i class="fa-solid fa-user"></i></a>
+        <i id="bar" class="fa-solid fa-bars"></i>
+      </div>
+    </section>
+    <section id="page-header" class="contact-header">
+      <h2>#Lets_Talk</h2>
+      <p>LEAVE A MESSAGE. We love to hear from you!</p>
+    </section>
+    <section id="cart" class="section-p1">
+      <table width="100%">
+        <thead>
+          <tr>
+            <td>Remove</td>
+            <td>Image</td>
+            <td>Product</td>
+            <td>Price</td>
+            <!-- <td>Quantity</td> -->
+            <!-- <td>Subtotal</td> -->
+          </tr>
+        </thead>
+        <tbody id="cart-body">
+          <!-- Cart items will be dynamically added here -->
+        </tbody>
+      </table>
+    </section>
+    <section id="cart-add" class="section-p1">
+      <div id="coupon">
+        <h3>Apply Coupon</h3>
+        <div>
+          <input
+            type="text"
+            placeholder="Enter the code"
+            name=""
+            id="coupon-code"
+          />
+          <button class="normal" onclick="applyCoupon()">Apply</button>
+        </div>
+      </div>
+      <div id="subtotal">
+        <h3>Cart Total</h3>
+        <table>
+          <tr>
+            <td>Cart Subtotal</td>
+            <td id="cart-subtotal">$0</td>
+          </tr>
+          <tr>
+            <td>Shipping</td>
+            <td id="shipping">Free</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td id="total">$0</td>
+          </tr>
+        </table>
+        <button class="normal">Proceed To Checkout</button>
+      </div>
+    </section>
+    <footer class="section-p1">
+      <!-- Footer content -->
+    </footer>
+    <script src="../js/script.js"></script>
+    <script>
+
+      // Function to fetch the cart items
+      async function getCartForUser() {
+        const email = localStorage.getItem('email')
+
+        if (!email) {
+          alert("Please Sign up / Login")
+        } else {
+          try {
+            const response = await fetch(`http://localhost:3000/api/v1/carts/${email}`);
+            if (!response.ok) {
+                throw new Error("Network response was not ok");
+            }
+            const data = await response.json();
+            
+            renderCart(data)
+
+          } catch (error) {
+              console.error("Unexpected error:", error);
+          }
+        }
+      }
+
+      // Function to render the cart
+      function renderCart(data) {
+        
+
+        data.items.forEach((item, index) => {
+          addItemToCart(
+            item.product.image,
+            item.product.name,
+            item.product.price,
+            item.product.id
+          )
+        });
+        
+      }
+
+      // Function to add items to the cart dynamically
+      function addItemToCart(imageSrc, productName, price, productId) {
+        const tbody = document.getElementById("cart-body");
+
+        const newRow = document.createElement("tr");
+
+        // Remove button
+        const removeCell = document.createElement("td");
+        const removeLink = document.createElement("a");
+        removeLink.href = "#";
+        const removeIcon = document.createElement("i");
+        removeIcon.classList.add("fa-regular", "fa-trash-can");
+        removeLink.appendChild(removeIcon);
+        removeLink.addEventListener("click", function () {
+          removeItemFromCart(newRow, productId);
+        });
+        removeCell.appendChild(removeLink);
+        newRow.appendChild(removeCell);
+
+        // Image
+        const imageCell = document.createElement("td");
+        const image = document.createElement("img");
+        image.src = imageSrc;
+        image.alt = productName;
+        imageCell.appendChild(image);
+        newRow.appendChild(imageCell);
+
+        // Product Name
+        const nameCell = document.createElement("td");
+        nameCell.textContent = productName;
+        newRow.appendChild(nameCell);
+
+        // Price
+        const priceCell = document.createElement("td");
+        priceCell.textContent = "₹" + price;
+        newRow.appendChild(priceCell);
+
+        tbody.appendChild(newRow);
+        updateTotal();
+      }
+      // function addItemToCart(imageSrc, productName, price, productId) {
+      //   const tbody = document.getElementById("cart-body");
+
+      //   const newRow = document.createElement("tr");
+
+      //   // Remove button
+      //   const removeCell = document.createElement("td");
+      //   const removeLink = document.createElement("a");
+      //   removeLink.href = "#";
+      //   const removeIcon = document.createElement("i");
+      //   removeIcon.classList.add("fa-regular", "fa-circle-dot");
+      //   removeLink.appendChild(removeIcon);
+      //   removeLink.addEventListener("click", function () {
+      //     removeItemFromCart(newRow, productId);
+      //   });
+      //   removeCell.appendChild(removeLink);
+      //   newRow.appendChild(removeCell);
+
+      //   // Image
+      //   const imageCell = document.createElement("td");
+      //   const image = document.createElement("img");
+      //   image.src = imageSrc;
+      //   image.alt = productName;
+      //   imageCell.appendChild(image);
+      //   newRow.appendChild(imageCell);
+
+      //   // Product Name
+      //   const nameCell = document.createElement("td");
+      //   nameCell.textContent = productName;
+      //   newRow.appendChild(nameCell);
+
+      //   // Price
+      //   const priceCell = document.createElement("td");
+      //   priceCell.textContent = "₹" + price;
+      //   newRow.appendChild(priceCell);
+
+      //   // Quantity
+      //   // const quantityCell = document.createElement("td");
+      //   // const quantityInput = document.createElement("input");
+      //   // quantityInput.type = "number";
+      //   // quantityInput.value = 1;
+      //   // quantityInput.addEventListener("input", function () {
+      //   //   updateSubtotal(newRow, price);
+      //   //   updateTotal();
+      //   // });
+      //   // quantityCell.appendChild(quantityInput);
+      //   // newRow.appendChild(quantityCell);
+
+      //   // Subtotal
+      //   // const subtotalCell = document.createElement("td");
+      //   // subtotalCell.textContent = "₹" + price;
+      //   // newRow.appendChild(subtotalCell);
+
+      //   tbody.appendChild(newRow);
+      //   updateSubtotal( price);
+      //   updateTotal();
+      // }
+
+      // // Function to remove item from the cart dynamically
+      async function removeItemFromCart(newRow, productId) {
+        const email = localStorage.getItem('email')
+
+        if (!email) {
+          alert("Please Sign up / Login")
+        } else {
+          const requestBody = { email, productId }
+          try {
+            const response = await fetch(`http://localhost:3000/api/v1/carts/remove`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(requestBody)
+            });
+            if (!response.ok) {
+                throw new Error("Network response was not ok");
+            }
+            const data = await response.json();
+            
+            if (!data) {
+              alert("Error occured while removing item")
+            } else {
+              const tbody = document.getElementById("cart-body");
+              tbody.removeChild(newRow);
+              updateTotal();
+            }
+
+          } catch (error) {
+              console.error("Unexpected error:", error);
+          }
+        }
+      }
+
+      // Function to update subtotal for a row
+      function updateSubtotal(price) {
+        // const quantity = parseInt(
+        //   row.querySelector('input[type="number"]').value
+        // );
+        const subtotal = price;
+        row.querySelector("td:nth-child(4)").textContent =
+          "₹" + subtotal.toFixed(2);
+      }
+
+      // Function to update total
+      // function updateTotal() {
+      //   const rows = document.querySelectorAll("#cart-body tr");
+      //   let subtotal = 0;
+      //   rows.forEach(function (row) {
+      //     subtotal += parseFloat(
+      //       row.querySelector("td:nth-child(5)").textContent.replace("₹", "")
+      //     );
+      //   });
+      //   document.getElementById("cart-subtotal").textContent =
+      //     "₹" + subtotal.toFixed(2);
+      //   document.getElementById("total").textContent =
+      //     "₹" + subtotal.toFixed(2);
+      // }
+
+      function updateTotal() {
+        const rows = document.querySelectorAll("#cart-body tr");
+        let subtotal = 0;
+        rows.forEach(function (row) {
+          subtotal += parseFloat(
+            row.querySelector("td:nth-child(4)").textContent.replace("₹", "")
+          );
+        });
+        document.getElementById("cart-subtotal").textContent =
+          "₹" + subtotal.toFixed(2);
+        document.getElementById("total").textContent =
+          "₹" + subtotal.toFixed(2);
+      }
+
+      // Function to apply coupon
+      function applyCoupon() {
+        const couponCode = document.getElementById("coupon-code").value;
+        // Implement coupon code logic here
+      }
+
+      // Add initial items to the cart
+      // addItemToCart("../assets/confetti.png", "PRODUCT NAME 1", 100);
+      // addItemToCart("../assets/confetti.png", "PRODUCT NAME 2", 150);
+      // addItemToCart("../assets/confetti.png", "PRODUCT NAME 3", 200);
+
+      getCartForUser()
+
+    </script>
+  </body>
+</html>

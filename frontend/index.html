@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KraftyPal</title>
+    <link rel="stylesheet" href="stylesheet.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <section id="header">
+      <a href="index.html"
+        ><img
+          src="assets/logo2-removebg.png"
+          class="logo"
+          alt="logo"
+          width="90px"
+      /></a>
+
+      <div class="nb">
+        <ul id="navbar">
+          <li><a class="active" href="index.html">Home</a></li>
+          <li><a href="pages/shop.html">Shop</a></li>
+          <li><a href="pages/course.html">Course</a></li>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+          <li id="lg-bag">
+            <a href="pages/cart.html"
+              ><i class="fa-solid fa-cart-shopping"></i
+            ></a>
+          </li>
+          <li id="user">
+            <a href="pages/user.html"><i class="fa-solid fa-user"></i></a>
+          </li>
+          <a href="#" id="close"><i class="fa-solid fa-circle-xmark"></i></a>
+        </ul>
+      </div>
+
+      <div id="mobile">
+        <a href="pages/cart.html" class="cart"
+          ><i class="fa-solid fa-cart-shopping"></i
+        ></a>
+        <li id="user">
+          <a href="pages/user.html"><i class="fa-solid fa-user"></i></a>
+        </li>
+        <i id="bar" class="fa-solid fa-bars"></i>
+      </div>
+    </section>
+    <section id="hero">
+      <h4>Coming Soon</h4>
+      <h2>Hand drawn and printed</h2>
+      <h1>Monthly Planners</h1>
+      <p>Check out more products!</p>
+      <button class="normal" onclick="shopNow()">Shop Now</button>
+    </section>
+
+    <section id="features" class="section-p1">
+      <div class="fbox">
+        <!--div 1, parent  -->
+        <img src="assets/Mushroom1.png" />
+        <h6>Free Shipping</h6>
+      </div>
+      <div class="fbox">
+        <!--div 2, child  -->
+        <img src="assets/confetti.png" />
+        <h6>Free Shipping</h6>
+      </div>
+      <div class="fbox">
+        <img src="assets/confetti.png" />
+        <h6>Free Shipping</h6>
+      </div>
+      <div class="fbox">
+        <img src="assets/confetti.png" />
+        <h6>Free Shipping</h6>
+      </div>
+      <div class="fbox">
+        <img src="assets/confetti.png" />
+        <h6>Free Shipping</h6>
+      </div>
+      <div class="fbox">
+        <img src="assets/confetti.png" />
+        <h6>Free Shipping</h6>
+      </div>
+    </section>
+
+    <section id="product1" class="section-p1">
+      <h2>Featured Products</h2>
+      <p>Summer Collection New Modern Design</p>
+      <div class="pro-container displayFlex"></div>
+    </section>
+
+    <!-- <section id="banner" class="section-m1">
+      <h4>Repair Service</h4>
+      <h2>Up to <span>70% off</span> - All t-shirts & Accessories</h2>
+      <button class="normal">Explore More</button>
+    </section> -->
+
+    <!-- <section id="product1" class="section-p1">
+      <h2>New Arrivals</h2>
+      <p>Summer Collection New Modern Design</p>
+      <div class="pro-container">
+        <div class="pro">
+          <img src="assets/confetti.png" alt="" />
+          <div class="desc">
+            <span>adidas</span>
+            <h5>Prod name</h5>
+            <div class="star">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>$78</h4>
+          </div>
+          <a href="#"><i class="fa-solid fa-cart-shopping cart"></i></a>
+        </div>
+        <div class="pro">
+          <img src="assets/confetti.png" alt="" />
+          <div class="desc">
+            <span>adidas</span>
+            <h5>Prod name</h5>
+            <div class="star">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>$78</h4>
+          </div>
+          <a href="#"><i class="fa-solid fa-cart-shopping cart"></i></a>
+        </div>
+        <div class="pro">
+          <img src="assets/confetti.png" alt="" />
+          <div class="desc">
+            <span>adidas</span>
+            <h5>Prod name</h5>
+            <div class="star">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>$78</h4>
+          </div>
+          <a href="#"><i class="fa-solid fa-cart-shopping cart"></i></a>
+        </div>
+        <div class="pro">
+          <img src="assets/confetti.png" alt="" />
+          <div class="desc">
+            <span>adidas</span>
+            <h5>Prod name</h5>
+            <div class="star">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>$78</h4>
+          </div>
+          <a href="#"><i class="fa-solid fa-cart-shopping cart"></i></a>
+        </div>
+        <div class="pro">
+          <img src="assets/confetti.png" alt="" />
+          <div class="desc">
+            <span>adidas</span>
+            <h5>Prod name</h5>
+            <div class="star">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>$78</h4>
+          </div>
+          <a href="#"><i class="fa-solid fa-cart-shopping cart"></i></a>
+        </div>
+        <div class="pro">
+          <img src="assets/confetti.png" alt="" />
+          <div class="desc">
+            <span>adidas</span>
+            <h5>Prod name</h5>
+            <div class="star">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>$78</h4>
+          </div>
+          <a href="#"><i class="fa-solid fa-cart-shopping cart"></i></a>
+        </div>
+      </div>
+    </section> -->
+
+    <section id="sm-banner" class="section-p1">
+      <div class="banbox">
+        <h4>crazy deals</h4>
+        <h2>buy 1 get 1</h2>
+        <span>The best classic dress in on sale at cara</span>
+        <button class="normal">Learn More</button>
+      </div>
+      <div class="banbox banbox2">
+        <h4>crazy deals</h4>
+        <h2>buy 1 get 1</h2>
+        <span>The best classic dress in on sale at cara</span>
+        <button class="normal">Learn More</button>
+      </div>
+    </section>
+
+    <section id="banner3">
+      <div class="banbox">
+        <h2>Season Sale</h2>
+        <h3>Winter Collection- 50% Off</h3>
+      </div>
+      <div class="banbox banbox3">
+        <h2>Season Sale</h2>
+        <h3>Winter Collection- 50% Off</h3>
+      </div>
+      <div class="banbox banbox4">
+        <h2>Season Sale</h2>
+        <h3>Winter Collection- 50% Off</h3>
+      </div>
+    </section>
+
+    <section id="newsletter" class="section-p1 section-m1">
+      <div class="newstext">
+        <h4>Sign Up for newsletter</h4>
+        <p>
+          Get E-mail updates about our latest shop and
+          <span>special offers.</span>
+        </p>
+      </div>
+      <div class="form">
+        <input type="text" placeholder="Your Email Address" />
+        <button class="normal">Sign Up</button>
+      </div>
+    </section>
+
+    <footer class="section-p1">
+      <div class="col">
+        <img
+          src="assets/lightlogo-removebg-preview.png"
+          alt=""
+          width="100px"
+          class="logo"
+        />
+        <h4>Contact</h4>
+        <p><strong>Address: </strong>India</p>
+        <p><strong>Phone: </strong>123456789</p>
+        <p><strong>Hours: </strong>10:00-18:00 Mon-Sat</p>
+        <div class="follow">
+          <h4>Follow Us</h4>
+          <div class="icon">
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-pinterest"></i>
+            <i class="fa-brands fa-youtube"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <h4>About</h4>
+        <a href="#">About Us</a>
+        <a href="#">Delivery Information</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="col">
+        <h4>My Account</h4>
+        <a href="#">Sign In</a>
+        <a href="#">View Cart</a>
+        <a href="#">My Wishlist</a>
+        <a href="#">Track My Order</a>
+        <a href="#">Help</a>
+      </div>
+      <div class="col install">
+        <h4>Install App</h4>
+        <p>From App Store or Google Play</p>
+        <div class="row">
+          <img src="assets/Because you can..png" alt="" width="90px" />
+          <img src="assets/Mushroom1.png" alt="" width="90px" />
+        </div>
+        <p>Secured Payment Gateways</p>
+        <img src="assets/ANUV JAIN ILLUSTRATION.png" alt="" width="90px" />
+      </div>
+
+      <div class="copyright">
+        <p>© 2024, Palak Verma Lorem ipsum dolor sit amet</p>
+      </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+
+    <script>
+      // Function to fetch product data from the API
+      async function fetchFeaturedProductData() {
+        try {
+          const response = await fetch("http://localhost:3000/api/v1/products/get/featured/6");
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+          const data = await response.json();
+          return data; // Assuming the API response is directly the list of products
+        } catch (error) {
+          console.error("Error fetching product data:", error);
+          return []; // Return empty array in case of error
+        }
+      }
+
+      // Model class for product details
+      class Product {
+        constructor(id, imageSrc, brand, name, rating, price) {
+          this.id = id;
+          this.imageSrc = imageSrc;
+          this.brand = brand;
+          this.name = name;
+          this.rating = rating;
+          this.price = price;
+        }
+      }
+
+      // Function to create product elements dynamically
+      function createProductElement(product) {
+        const productDiv = document.createElement("div");
+        productDiv.className = "pro";
+
+        const productImage = document.createElement("img");
+        productImage.src = product.imageSrc;
+        productImage.alt = "";
+        productDiv.appendChild(productImage);
+
+        const descDiv = document.createElement("div");
+        descDiv.className = "desc";
+
+        const brandSpan = document.createElement("span");
+        brandSpan.textContent = product.brand;
+        descDiv.appendChild(brandSpan);
+
+        const productName = document.createElement("h5");
+        productName.textContent = product.name;
+        descDiv.appendChild(productName);
+
+        const starDiv = document.createElement("div");
+        starDiv.className = "star";
+        for (let i = 0; i < product.rating; i++) {
+          const starIcon = document.createElement("i");
+          starIcon.className = "fas fa-star";
+          starDiv.appendChild(starIcon);
+        }
+        descDiv.appendChild(starDiv);
+
+        const priceHeading = document.createElement("h4");
+        priceHeading.textContent = `₹${product.price}`;
+        descDiv.appendChild(priceHeading);
+
+        productDiv.appendChild(descDiv);
+
+        // const cartLink = document.createElement("a");
+        // cartLink.href = "#";
+        // const cartIcon = document.createElement("i");
+        // // cartIcon.className = "fa-solid fa-cart-shopping cart";
+        // cartLink.appendChild(cartIcon);
+        // productDiv.appendChild(cartLink);
+
+        productDiv.addEventListener("click", () => {
+        window.location.href = `./pages/sproduct.html?id=${product.id}`;
+      });
+
+        return productDiv;
+      }
+
+      // Function to render products on the page
+      async function renderFeaturedProducts() {
+        try {
+          const productsContainer = document.querySelector("#product1 .pro-container");
+          productsContainer.innerHTML = "";
+          
+          const productsData = await fetchFeaturedProductData();
+
+          productsData.forEach((productData) => {
+            const product = mapProductDataToModel(productData);
+            const productElement = createProductElement(product);
+            productsContainer.appendChild(productElement);
+          });
+
+        } catch (error) {
+          console.error("Error rendering products:", error);
+        }
+      }
+
+      // Function to map product data from API response to Product model
+      function mapProductDataToModel(productData) {
+        return new Product(
+          productData.id,
+          productData.image,
+          productData.brand,
+          productData.name,
+          productData.rating,
+          productData.price
+        );
+      }
+      
+      function shopNow() {
+        window.location.href="./pages/shop.html";
+      }
+
+      // Call renderProducts function to display products
+      renderFeaturedProducts();
+    </script>
+  </body>
+</html>
